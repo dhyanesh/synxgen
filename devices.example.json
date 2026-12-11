@@ -1,0 +1,95 @@
+[
+  {
+    "room": "Living Room",
+    "room_id": "000000000000000000000001",
+    "name": "Main Switchboard",
+    "device_type": "SW_2_PLUS_1",
+    "kd_id": "aabbccddeeff",
+    "mac": "aabbccddeeff",
+    "local_ip": "192.168.1.100",
+    "wifi_local_name": "sw_2_plus_1_aabbccddeeff.local",
+    "apikey": "YOUR_DEVICE_API_KEY",
+    "apiSecret": "YOUR_DEVICE_API_SECRET",
+    "switches": [
+      {
+        "id": "000000000000000000000010",
+        "name": "Ceiling Light",
+        "type": "toggle",
+        "switch_no": 1,
+        "dimmable": false
+      },
+      {
+        "id": "000000000000000000000011",
+        "name": "Wall Sconce",
+        "type": "toggle",
+        "switch_no": 2,
+        "dimmable": false
+      },
+      {
+        "id": "000000000000000000000012",
+        "name": "Ceiling Fan",
+        "type": "regulator",
+        "switch_no": 3,
+        "dimmable": true
+      }
+    ]
+  },
+  {
+    "room": "Living Room",
+    "room_id": "000000000000000000000001",
+    "name": "IR blaster",
+    "device_type": "IR_BLASTER",
+    "kd_id": "112233445566",
+    "mac": "112233445566",
+    "local_ip": "192.168.1.101",
+    "wifi_local_name": "ir_blaster_112233445566.local",
+    "apikey": "YOUR_IR_BLASTER_API_KEY",
+    "apiSecret": "YOUR_IR_BLASTER_API_SECRET",
+    "switches": [],
+    "ir_remotes": [
+      {
+        "id": "000000000000000000000020",
+        "name": "Living Room TV",
+        "type": "TV",
+        "brand": "LG",
+        "room_id": "000000000000000000000001",
+        "remote_codeset": "000000000000000000000030",
+        "codeset": {
+          "type": 1,
+          "protocol": "NEC",
+          "len": 32,
+          "rpt_cnt": 1,
+          "keys": [
+            {
+              "POWER": "0x20DF10EF",
+              "VOL UP": "0x20DF40BF",
+              "VOL DOWN": "0x20DFC03F",
+              "MUTE": "0x20DF906F"
+            }
+          ]
+        },
+        "extra_keys": {}
+      },
+      {
+        "id": "000000000000000000000021",
+        "name": "Living Room AC",
+        "type": "Air Conditioner",
+        "brand": "Blue Star",
+        "room_id": "000000000000000000000001",
+        "remote_codeset": "000000000000000000000031",
+        "codeset": {
+          "type": 3,
+          "is_ac": true,
+          "protocol": "COOLIX",
+          "constraints": {
+            "min_temp": 17,
+            "max_temp": 30,
+            "modes": ["COOL", "DRY", "FAN", "HEAT", "AUTO"],
+            "fan_speeds": ["AUTO", "LOW", "MID", "HIGH"]
+          }
+        },
+        "extra_keys": {}
+      }
+    ]
+  }
+]

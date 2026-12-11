@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Synxgen Smart Home (Local LAN)",
+        "description": "Control all your Synxgen / KIOT switchboards, lights, ceiling fans, IR blasters, and IR appliances/ACs 100% locally over LAN HTTP without cloud dependency.",
+        "data": {
+          "setup_mode": "Device Key Source",
+          "scan_interval": "Local Polling Interval"
+        }
+      },
+      "cloud": {
+        "title": "Sync Keys from Synxgen Cloud",
+        "description": "Enter your Synxgen mobile app credentials for a one-time key and IR codeset extraction.",
+        "data": {
+          "username": "Phone Number or Email",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to authenticate with Synxgen cloud API.",
+      "no_local_devices": "Bundled devices.json was not found or is empty.",
+      "no_devices_found": "No Synxgen devices were found in your account."
+    },
+    "abort": {
+      "already_configured": "Synxgen Smart Home is already configured.",
+      "no_local_devices": "Bundled devices.json was not found or is empty."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Synxgen Local LAN Options",
+        "data": {
+          "scan_interval": "Local Polling Interval"
+        }
+      }
+    }
+  }
+}

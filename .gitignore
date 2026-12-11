@@ -1,0 +1,27 @@
+# Local device inventories & extracted secrets (NEVER COMMIT)
+synxgen_devices.json
+devices.json
+custom_components/synxgen/devices.json
+*devices*.json
+!devices.example.json
+*.secret*
+.env
+.env.*
+
+# Decompiled APK / firmware artifacts
+apk/
+*.apk
+*.xapk
+*.pcap
+*.cap
+*.b64
+
+# Python virtual environments & caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
