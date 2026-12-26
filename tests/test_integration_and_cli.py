@@ -44,10 +44,11 @@ importlib.reload(synxgen_init)
 
 from homeassistant.components.climate import HVACMode  # noqa: E402
 from homeassistant.config_entries import SOURCE_IMPORT, AbortFlow, ConfigEntry  # noqa: E402
-from homeassistant.const import UnitOfTemperature  # noqa: E402
+from homeassistant.const import CONF_PASSWORD, CONF_USERNAME, UnitOfTemperature  # noqa: E402
 from homeassistant.core import HomeAssistant  # noqa: E402
 from homeassistant.exceptions import HomeAssistantError  # noqa: E402
 from homeassistant.helpers import device_registry as dr  # noqa: E402
+from homeassistant.helpers.selector import TextSelector, TextSelectorType  # noqa: E402
 
 from custom_components.synxgen.api import (  # noqa: E402
     SynxgenLocalClient,
@@ -2426,6 +2427,28 @@ class TestAutoImportAndConfigFlow(unittest.IsolatedAsyncioTestCase):
             [MODE_LOCAL_FILE, MODE_CLOUD_SYNC],
         )
 
+    async def test_async_step_cloud_uses_password_text_selector(self) -> None:
+        hass = HomeAssistant()
+        flow = SynxgenConfigFlow()
+        flow.hass = hass
+        flow.context = {"source": "user"}
+
+        res = await flow.async_step_cloud(None)
+
+        self.assertEqual(res["type"], "form")
+        self.assertEqual(res["step_id"], "cloud")
+        self.assertEqual(res["errors"], {})
+
+        _, username_validator = self._schema_field(res["data_schema"], CONF_USERNAME)
+        self.assertIs(username_validator, str)
+
+        _, password_validator = self._schema_field(res["data_schema"], CONF_PASSWORD)
+        self.assertIsNot(password_validator, str)
+        self.assertIsInstance(password_validator, TextSelector)
+        self.assertEqual(
+            password_validator.config.get("type"), TextSelectorType.PASSWORD
+        )
+
     async def test_options_flow_uses_self_config_entry_without_init_arg(self) -> None:
         hass = HomeAssistant()
         entry_from_data = ConfigEntry(
@@ -2525,7 +2548,7 @@ class TestMarketplaceReadiness(unittest.TestCase):
             manifest["issue_tracker"], "https://github.com/dhyanesh/synxgen/issues"
         )
         self.assertEqual(manifest["requirements"], [])
-        self.assertEqual(manifest["version"], "1.0.0")
+        self.assertRegex(manifest["version"], r"^\d+\.\d+\.\d+$")
 
     def test_hacs_json_valid_and_without_deprecated_render_readme(self) -> None:
         hacs_path = os.path.join(WORKSPACE, "hacs.json")

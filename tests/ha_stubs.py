@@ -570,11 +570,19 @@ def install_stubs() -> None:
         LIST = "list"
         DROPDOWN = "dropdown"
 
+    class TextSelectorType(StrEnum):
+        TEXT = "text"
+        PASSWORD = "password"
+
     class NumberSelectorConfig(dict):
         def __init__(self, **kwargs: Any) -> None:
             super().__init__(**kwargs)
 
     class SelectSelectorConfig(dict):
+        def __init__(self, **kwargs: Any) -> None:
+            super().__init__(**kwargs)
+
+    class TextSelectorConfig(dict):
         def __init__(self, **kwargs: Any) -> None:
             super().__init__(**kwargs)
 
@@ -586,12 +594,19 @@ def install_stubs() -> None:
         def __init__(self, config: Any = None) -> None:
             self.config = config
 
+    class TextSelector:
+        def __init__(self, config: Any = None) -> None:
+            self.config = config
+
     sel_mod.NumberSelector = NumberSelector  # type: ignore[attr-defined]
     sel_mod.NumberSelectorConfig = NumberSelectorConfig  # type: ignore[attr-defined]
     sel_mod.NumberSelectorMode = NumberSelectorMode  # type: ignore[attr-defined]
     sel_mod.SelectSelector = SelectSelector  # type: ignore[attr-defined]
     sel_mod.SelectSelectorConfig = SelectSelectorConfig  # type: ignore[attr-defined]
     sel_mod.SelectSelectorMode = SelectSelectorMode  # type: ignore[attr-defined]
+    sel_mod.TextSelector = TextSelector  # type: ignore[attr-defined]
+    sel_mod.TextSelectorConfig = TextSelectorConfig  # type: ignore[attr-defined]
+    sel_mod.TextSelectorType = TextSelectorType  # type: ignore[attr-defined]
     helpers_mod.selector = sel_mod  # type: ignore[attr-defined]
 
     class HomeAssistantError(Exception):
